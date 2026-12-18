@@ -445,7 +445,25 @@ export function shiftTimes(shift) {
   return { start, end };
 }
 
-export const shiftUid = (shift) => `shift-${shift.date.replace(/-/g, '')}@roster-to-calendar`;
+// A stable key per shift: the date, plus -2, -3 … for a second or third shift on the same day.
+export function shiftKeys(shifts) {
+  const seen = {};
+  return shifts.map((s) => {
+    const d = s.date.replace(/-/g, '');
+    seen[d] = (seen[d] || 0) + 1;
+    return seen[d] === 1 ? d : `${d}-${seen[d]}`;
+  });
+}
+export const shiftUid = (shift, key) => `shift-${key || shift.date.replace(/-/g, '')}@roster-to-calendar`;
+
+// The span of days the roster covers (plus any shift moved outside it), as local Dates.
+export function rosterRange(rows) {
+  const dates = rows.map((r) => r.date).sort();
+  const [y1, m1, d1] = dates[0].split('-').map(Number);
+  const [y2, m2, d2] = dates[dates.length - 1].split('-').map(Number);
+  // to midday after the last day, so an overnight shift on the last day is covered too
+  return { from: new Date(y1, m1 - 1, d1, 0, 0), to: new Date(y2, m2 - 1, d2 + 1, 12, 0) };
+}
 
 export function eventTitle(shift, settings = {}) {
   const prefix = (settings.prefix ?? 'Work').trim();
@@ -468,9 +486,10 @@ function fold(line) {
 /** Build an .ics calendar file for the given shifts. Times are written in UTC from the phone's local time. */
 export function buildICS(shifts, settings = {}, now = new Date()) {
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//roster-to-calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
-  for (const s of shifts) {
+  const keys = shiftKeys(shifts);
+  for (const [i, s] of shifts.entries()) {
     const { start, end } = shiftTimes(s);
-    lines.push('BEGIN:VEVENT', `UID:${shiftUid(s)}`, `DTSTAMP:${icsUtc(now)}`, `SEQUENCE:${Math.floor(now.getTime() / 1000)}`,
+    lines.push('BEGIN:VEVENT', `UID:${shiftUid(s, keys[i])}`, `DTSTAMP:${icsUtc(now)}`, `SEQUENCE:${Math.floor(now.getTime() / 1000)}`,
       `DTSTART:${icsUtc(start)}`, `DTEND:${icsUtc(end)}`, `SUMMARY:${icsEscape(eventTitle(s, settings))}`);
     if (settings.location) lines.push(`LOCATION:${icsEscape(settings.location)}`);
     lines.push(`DESCRIPTION:${icsEscape(`Shift ${s.code || ''} ${fmtTime(s.on)}–${fmtTime(s.off)}`.replace(/\s+/g, ' '))}`);
@@ -489,28 +508,28 @@ function shortcutDate(d) {
 }
 
 /**
- * The JSON handed to the "Add Roster Shifts" Shortcut.
+ * The JSON handed back to the "Scan Roster" Shortcut, which then adds the events.
  * from/to cover every day on the roster, so the Shortcut can first remove this app's earlier
  * events in that range (an updated roster replaces the old events instead of duplicating them).
  */
 export function buildShortcutPayload(rows, settings = {}) {
-  const dates = rows.map((r) => r.date).sort();
-  const shifts = rows.filter((r) => r.include).map((s) => {
+  const picked = rows.filter((r) => r.include).sort((a, b) => a.date.localeCompare(b.date) || a.on - b.on);
+  const keys = shiftKeys(picked);
+  const shifts = picked.map((s, i) => {
     const { start, end } = shiftTimes(s);
     return {
       title: eventTitle(s, settings),
       start: shortcutDate(start),
       end: shortcutDate(end),
       location: settings.location || '',
-      notes: `Added by Roster to Calendar\n${shiftUid(s)}`,
+      notes: `Added by Roster to Calendar\n${shiftUid(s, keys[i])}`,
     };
   });
-  const [y1, m1, d1] = dates[0].split('-').map(Number);
-  const [y2, m2, d2] = dates[dates.length - 1].split('-').map(Number);
+  const { from, to } = rosterRange(rows);
   return {
-    from: shortcutDate(new Date(y1, m1 - 1, d1, 0, 0)),
-    // to the morning after the last day, so an overnight shift on the last day is covered too
-    to: shortcutDate(new Date(y2, m2 - 1, d2 + 1, 12, 0)),
+    calendar: settings.appleCalendar || '',
+    from: shortcutDate(from),
+    to: shortcutDate(to),
     count: shifts.length,
     shifts,
   };

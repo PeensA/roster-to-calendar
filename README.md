@@ -6,14 +6,14 @@ Nothing is uploaded and no AI is used: the photo is read on the phone by Apple's
 ## How it's used
 
 1. Tap **Scan Roster** on the Home Screen and photograph the roster.
-2. The web app opens with the shifts. Check each day against the paper: untick anything crossed out, fix times,
-   place handwritten changes, add shifts by hand.
-3. Tap **Add to Calendar**. By default the app opens a calendar file and iOS offers **Add All**; the events go
-   into the iPhone's default calendar (Settings → Apps → Calendar → Default Calendar).
-   Optionally, switch Settings → *Add shifts using* to the **Add Roster Shifts** Shortcut: it adds to a chosen
-   calendar and replaces that fortnight's events instead of duplicating them.
+2. The web app lists the shifts, each showing just its date and times. Tap one to change it with date and time
+   wheels, or to leave it out (e.g. a crossed-out shift). An amber dot marks shifts worth checking.
+3. Tap **Add to Calendar**. Where the shifts go is set once under the cog:
+   - **iPhone Calendar:** the app hands the shifts back to the Scan Roster Shortcut, which adds them to the named calendar
+     ([SHORTCUTS.md](SHORTCUTS.md)).
+   - **Google Calendar:** the app writes them directly, after a one-off Google set-up ([GOOGLE.md](GOOGLE.md)).
 
-Setting up the Shortcuts: see [SHORTCUTS.md](SHORTCUTS.md).
+   Either way, scanning an updated roster replaces that roster's earlier events instead of duplicating them.
 
 ## Files
 
@@ -21,8 +21,10 @@ Setting up the Shortcuts: see [SHORTCUTS.md](SHORTCUTS.md).
 |---|---|
 | `app/index.html`, `app/app.js`, `app/style.css` | The web app: check screen, settings, hand-off to the Shortcut or an .ics file. |
 | `app/roster.js` | Pure parsing and output functions, tested in Node. |
+| `app/google.js` | Google Calendar sync (add, update, remove), tested in Node with a pretend Google. |
+| `app/config.js` | The Google OAuth client ID. |
 | `app/sw.js` | Lets the page open offline. |
-| `test/roster.test.js` | Tests against the expected result for the sample roster. |
+| `test/*.test.js` | Tests against the expected result for the sample roster, and the Google sync. |
 | `fixtures/sample-*.txt` | **Made-up** OCR text in three possible orders. Replace or extend with real text from an iPhone. |
 
 ## How the reading works
@@ -37,10 +39,11 @@ Setting up the Shortcuts: see [SHORTCUTS.md](SHORTCUTS.md).
 
 Struck-through rows can't be seen in the text, so the person unticks them on the check screen.
 
-## Settings
+## Settings (the cog)
 
-Event title prefix (default "Work"), location, reminder (used for .ics; with the Shortcut the reminder is set inside
-the Shortcut), add method (.ics file by default, or the Shortcut) and the Shortcut's name.
+Where to add shifts (iPhone Calendar + calendar name, or Google Calendar + calendar), event title prefix
+(default "Work"), location and reminder. For iPhone Calendar the reminder is set in the Shortcut. Under
+*Without the Shortcut* there is a fallback that opens a calendar file instead.
 
 ## Developing
 

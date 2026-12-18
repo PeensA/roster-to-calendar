@@ -1,72 +1,115 @@
-# Setting up the two Shortcuts
+# The "Scan Roster" Shortcut
 
-The app uses two Shortcuts on the iPhone:
+One Shortcut does two jobs:
 
-| Shortcut | What it does |
-|---|---|
-| **Scan Roster** | The Home Screen icon. Opens the camera, reads the roster with Apple's on-device text recognition and opens the web app with the text. |
-| **Add Roster Shifts** *(optional)* | Only needed if the web app's Settings → *Add shifts using* is set to the Shortcut. Run by the web app after the shifts are checked. Adds them to the chosen calendar and replaces events it added earlier for the same dates. |
+- **Tapped on the Home Screen:** takes a photo, reads it with Apple's on-device text recognition, and opens the web app.
+- **Run by the web app** (when you tap **Add to Calendar** with *iPhone Calendar* chosen): adds the shifts to your calendar,
+  replacing the ones it added before for the same dates.
 
-Build them in the **Shortcuts** app on the iPhone that will use them, or build them on your phone and share them (see the end).
-Below, `https://YOUR-SITE` means the address the web app is hosted at.
+If you use **Google Calendar**, only the photo half is used, but build the whole thing anyway. It does no harm.
+
+Web app address: **https://peensa.github.io/roster-to-calendar/**
 
 ---
 
-## 1. Scan Roster
+## Build it
 
-1. Open **Shortcuts**, tap **+**, and name it **Scan Roster**.
-2. Add **Take Photo**. Leave **Show Camera Preview** on.
-3. Add **Extract Text from Image**. Its input should be the *Photo* from step 2.
-4. Add **URL Encode**. Set it to **Encode** the *Text from Image*.
-5. Add **Text**. Type `https://YOUR-SITE/#ocr=` and, straight after it with no space, insert the *URL Encoded Text* variable.
-6. Add **Open URLs**, with the *Text* from step 5.
-7. Tap the shortcut's name at the top → **Add to Home Screen**. Choose the name and icon that appear on the Home Screen.
+In the **Shortcuts** app tap **+** and name it **Scan Roster** (the name must match the web app's setting, which is *Scan Roster* by default).
 
-It should read: **Take Photo → Extract Text from Image → URL Encode → Text → Open URLs**.
+### 1. Let it receive text
 
-Optional: to choose an existing photo, swap **Take Photo** for **Select Photos**.
+1. Add the action **If**. Shortcuts shows a **Receive … input** line at the top. Tap it:
+   - input type: **Text** only
+   - **If there's no input:** **Continue**
+2. Set the If to **If** *Shortcut Input* **has any value**.
 
-## 2. Add Roster Shifts (optional)
+### 2. The "add events" half (between If and Otherwise)
 
-Without it, the app adds shifts with a calendar file (iOS shows **Add All**). Build this only if you want to choose the calendar and have updated rosters replace old events.
+All of these go *inside* the If, before **Otherwise**.
 
-The name must match the one in the web app's Settings, which is **Add Roster Shifts** by default.
-
-1. Tap **+**, name it **Add Roster Shifts**.
-2. Tap the shortcut's name → **Details**. Turn on **Show in Share Sheet**, then change the input types it receives to **Text** only. This lets it receive the text the web app sends it.
-3. Add **Get Dictionary from Input**, with *Shortcut Input*.
-
-**Remove the events this app added earlier for these dates.** Without this part, an updated roster would make duplicates.
-
-4. Add **Get Dictionary Value**: Get *Value* for key `from` in *Dictionary*.
-5. Add **Get Dates from Input**, with the *Dictionary Value* from step 4. Long-press its output → **Rename** → `From`.
-6. Add **Get Dictionary Value** for key `to` in *Dictionary* (the one from step 3), then **Get Dates from Input** on it. Rename the output `To`.
-7. Add **Find Calendar Events** and add these filters:
-   - **Calendar** is *(the calendar to use, e.g. Work)*
+1. **Get Dictionary from Input**, with *Shortcut Input*.
+2. **Get Dictionary Value**: *Value* for `from` in *Dictionary* → then **Get Dates from Input** on it. Rename the result `From`.
+3. **Get Dictionary Value**: *Value* for `to` in *Dictionary* → then **Get Dates from Input** on it. Rename the result `To`.
+4. **Get Dictionary Value**: *Value* for `calendar` in *Dictionary*. Rename the result `Calendar Name`.
+5. **Find Calendar Events** with two filters:
    - **Start Date** is between *From* and *To*
    - **Notes** contains `@roster-to-calendar`
-8. Add **Remove Events**, with the *Calendar Events* from step 7. If it offers **Confirm Before Deleting**, you can turn it off once you've seen it work.
+6. **Remove Events**, with the *Calendar Events* from step 5. If it offers **Confirm Before Deleting**, turn it off once you've seen it work.
+7. **Get Dictionary Value**: *Value* for `shifts` in *Dictionary*.
+8. **Repeat with Each** item in that value. Inside the repeat:
+   1. **Get Dictionary Value** `title` in *Repeat Item* → rename `Title`
+   2. **Get Dictionary Value** `start` in *Repeat Item* → **Get Dates from Input** → rename `Start`
+   3. **Get Dictionary Value** `end` in *Repeat Item* → **Get Dates from Input** → rename `End`
+   4. **Get Dictionary Value** `location` in *Repeat Item* → rename `Location`
+   5. **Get Dictionary Value** `notes` in *Repeat Item* → rename `Notes`
+   6. **Add New Event**:
+      - Title: *Title*
+      - Calendar: long-press (or tap and choose **Select Variable**) → *Calendar Name*
+      - Start Date: *Start*, End Date: *End*
+      - **Show More** → Location: *Location*, Notes: *Notes*, **Alert**: the reminder you want (e.g. 1 hour before)
+9. After **End Repeat**: **Show Notification** `Shifts added to your calendar`.
 
-**Add the new events.**
+> **If Shortcuts won't take the variable for Calendar** in step 8.6, pick the calendar directly there instead.
+> It will then always use that calendar, and the calendar name in the web app's settings is ignored.
 
-9. Add **Get Dictionary Value** for key `shifts` in *Dictionary* (from step 3).
-10. Add **Repeat with Each**, with the *Dictionary Value* from step 9. Inside the repeat:
-    1. **Get Dictionary Value** for key `title` in *Repeat Item*. Rename the output `Title`.
-    2. **Get Dictionary Value** for key `start` in *Repeat Item*, then **Get Dates from Input** on it. Rename the output `Start`.
-    3. **Get Dictionary Value** for key `end` in *Repeat Item*, then **Get Dates from Input** on it. Rename the output `End`.
-    4. **Get Dictionary Value** for key `location` in *Repeat Item*. Rename the output `Location`.
-    5. **Get Dictionary Value** for key `notes` in *Repeat Item*. Rename the output `Notes`.
-    6. **Add New Event**: Title = *Title*, Calendar = *the same calendar as step 7*, Start Date = *Start*, End Date = *End*. Tap **Show More** and set Location = *Location*, Notes = *Notes*, and **Alert** = the reminder you want (e.g. 1 hour before).
-11. After **End Repeat**, add **Get Dictionary Value** for key `count` in *Dictionary*, then **Show Notification**: `Added [Dictionary Value] shifts to your calendar`.
+### 3. The "take photo" half (between Otherwise and End If)
 
-**Important:** the calendar in step 7 and step 10.6 must be the same. Otherwise old events won't be found and replaced.
+1. **Take Photo**. Leave **Show Camera Preview** on.
+2. **Extract Text from Image**, with the *Photo*.
+3. **URL Encode**, **Encode** the *Text from Image*.
+4. **Text**: `https://peensa.github.io/roster-to-calendar/#ocr=` and, straight after with **no space**, the *URL Encoded Text* variable.
+5. **Open URLs**, with that *Text*.
 
-## What the web app sends
+### 4. Put it on the Home Screen
 
-For reference, the text sent to **Add Roster Shifts** looks like this:
+Tap the Shortcut's name at the top → **Add to Home Screen** → **Add**.
+
+### Overview
+
+```
+If Shortcut Input has any value
+    Get Dictionary from Input
+    From / To / Calendar Name from the dictionary
+    Find Calendar Events (start between From and To, notes contain @roster-to-calendar)
+    Remove Events
+    Repeat with each shift
+        Title / Start / End / Location / Notes
+        Add New Event (Calendar = Calendar Name)
+    End Repeat
+    Show Notification
+Otherwise
+    Take Photo
+    Extract Text from Image
+    URL Encode
+    Text  https://peensa.github.io/roster-to-calendar/#ocr=[URL Encoded Text]
+    Open URLs
+End If
+```
+
+---
+
+## Set up the web app
+
+1. Tap the icon once and take any photo, so the web app opens.
+2. Tap the **cog** → **iPhone Calendar** → type the calendar's name exactly as the Calendar app shows it (e.g. `Work`) → **Save**.
+
+## First run
+
+iOS asks a few one-off questions: allow the camera, "Open in Shortcuts?" → **Open**, allow Calendars → **Always Allow**,
+and allow deleting events.
+
+## Putting it on someone else's iPhone
+
+1. On your phone: long-press **Scan Roster** → **Share** → **Copy iCloud Link**, and send it.
+2. On their phone: open the link → **Add Shortcut** → open it → **Add to Home Screen**.
+3. Open the web app on their phone (tap the icon, take a photo) and set their calendar in the cog.
+4. Do one test scan together so the "Allow" questions get answered.
+
+## What the web app sends back
 
 ```json
 {
+  "calendar": "Work",
   "from": "6 Dec 2026 00:00",
   "to": "20 Dec 2026 12:00",
   "count": 9,
@@ -77,22 +120,10 @@ For reference, the text sent to **Add Roster Shifts** looks like this:
 }
 ```
 
-## First run
-
-The first time, iOS will ask a few questions. All are one-off:
-- Safari: "Open in Shortcuts?" → **Open**
-- Shortcuts: allow access to the camera and to Calendars → **Allow**
-- Shortcuts may ask to allow it to open the web page and to delete events → **Always Allow**
-
-## Sharing the Shortcuts with someone else
-
-In Shortcuts, long-press each one → **Share** → **Copy iCloud Link**, and send the links. After adding them, the other person must:
-1. Open **Add Roster Shifts** and pick *their own* calendar in **Find Calendar Events** and **Add New Event**.
-2. Add **Scan Roster** to their Home Screen (step 1.7).
-
 ## If something goes wrong
 
-- **The web app opens but shows the start screen:** check step 5 of Scan Roster. There must be no space between `#ocr=` and the variable.
-- **"Shortcut not found":** the name must match the web app's Settings → *Shortcut name* exactly.
-- **Events appear twice:** check the three filters in step 7 and that both calendars are the same.
-- **Wrong dates or times in the calendar:** check that steps 10.2 and 10.3 use **Get Dates from Input**.
+- **Tapping the icon opens the web app empty:** check there's no space after `#ocr=` (photo half, step 4).
+- **Tapping Add to Calendar takes a photo instead of adding:** the If isn't seeing the input. Check part 1 (input type Text).
+- **"Shortcut not found":** the web app's cog → iPhone Calendar → *Without the Shortcut* → *Shortcut name* must match.
+- **Events appear twice:** check the two filters in step 5.
+- **Wrong times:** check steps 8.2 and 8.3 use **Get Dates from Input**.
