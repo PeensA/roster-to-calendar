@@ -5,7 +5,7 @@ The app uses two Shortcuts on the iPhone:
 | Shortcut | What it does |
 |---|---|
 | **Scan Roster** | The Home Screen icon. Opens the camera, reads the roster with Apple's on-device text recognition and opens the web app with the text. |
-| **Add Roster Shifts** | Run by the web app after the shifts are checked. Adds them to the chosen calendar and replaces events it added earlier for the same dates. |
+| **Add Roster Shifts** *(optional)* | Only needed if the web app's Settings → *Add shifts using* is set to the Shortcut. Run by the web app after the shifts are checked. Adds them to the chosen calendar and replaces events it added earlier for the same dates. |
 
 Build them in the **Shortcuts** app on the iPhone that will use them, or build them on your phone and share them (see the end).
 Below, `https://YOUR-SITE` means the address the web app is hosted at.
@@ -26,7 +26,9 @@ It should read: **Take Photo → Extract Text from Image → URL Encode → Text
 
 Optional: to choose an existing photo, swap **Take Photo** for **Select Photos**.
 
-## 2. Add Roster Shifts
+## 2. Add Roster Shifts (optional)
+
+Without it, the app adds shifts with a calendar file (iOS shows **Add All**). Build this only if you want to choose the calendar and have updated rosters replace old events.
 
 The name must match the one in the web app's Settings, which is **Add Roster Shifts** by default.
 

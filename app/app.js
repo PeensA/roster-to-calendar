@@ -8,7 +8,7 @@ const TESSERACT_URL = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tess
 
 // ---------- settings ----------
 
-const DEFAULTS = { prefix: 'Work', location: '', reminder: '0', method: 'shortcut', shortcutName: 'Add Roster Shifts' };
+const DEFAULTS = { prefix: 'Work', location: '', reminder: '0', method: 'ics', shortcutName: 'Add Roster Shifts' };
 function loadSettings() {
   try { return { ...DEFAULTS, ...JSON.parse(localStorage.getItem('r2c-settings') || '{}') }; } catch { return { ...DEFAULTS }; }
 }

@@ -8,8 +8,10 @@ Nothing is uploaded and no AI is used: the photo is read on the phone by Apple's
 1. Tap **Scan Roster** on the Home Screen and photograph the roster.
 2. The web app opens with the shifts. Check each day against the paper: untick anything crossed out, fix times,
    place handwritten changes, add shifts by hand.
-3. Tap **Add to Calendar**. The **Add Roster Shifts** Shortcut adds the events to the chosen calendar.
-   Scanning an updated roster replaces that fortnight's events instead of duplicating them.
+3. Tap **Add to Calendar**. By default the app opens a calendar file and iOS offers **Add All**; the events go
+   into the iPhone's default calendar (Settings → Apps → Calendar → Default Calendar).
+   Optionally, switch Settings → *Add shifts using* to the **Add Roster Shifts** Shortcut: it adds to a chosen
+   calendar and replaces that fortnight's events instead of duplicating them.
 
 Setting up the Shortcuts: see [SHORTCUTS.md](SHORTCUTS.md).
 
@@ -38,7 +40,7 @@ Struck-through rows can't be seen in the text, so the person unticks them on the
 ## Settings
 
 Event title prefix (default "Work"), location, reminder (used for .ics; with the Shortcut the reminder is set inside
-the Shortcut), add method (Shortcut or .ics file) and the Shortcut's name.
+the Shortcut), add method (.ics file by default, or the Shortcut) and the Shortcut's name.
 
 ## Developing
 
