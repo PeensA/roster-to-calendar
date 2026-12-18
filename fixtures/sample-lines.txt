@@ -1,0 +1,21 @@
+KiwiRail
+Mini Roster - Te Rapa LE Rosters
+Date/Time stamp: 26 Nov 2026 14:02
+Day On Off Hrs FAID Shift Status
+Sun 06 Dec RDO
+Mon 07 Dec RDO
+Tue 08 Dec RDO
+Wed 09 Dec RDO
+Thu 10 Dec 06:00 14:20 8:20 TR 1201-1202 Rostered
+Fri 11 Dec 12:30 21:00 8:30 TR 1304-1305 Rostered
+Sat 12 Dec 10:30 19:00 8:30 TR CAR-TH54-1355 Rostered
+Sun 13 Dec RDO
+EXTRA 09:15-17:05
+Mon 14 Dec 07:30 15:50 8:20 TR 321-SHT-CAR Rostered
+Tue 15 Dec 07:30 15:50 8:20 TR 321-SHT-334 Rostered
+Wed 16 Dec 07:30 15:50 8:20 TR 321-SHT-334 Rostered
+Thu 17 Dec 11:00 19:30 8:30 TR CAR-TH20-1321 Rostered
+Fri 18 Dec 09:15 17:00 7:45 TR FCAR-200-CAR Rostered
+Sat 19 Dec 09:00 17:00 8:00 TR CAR-201-FCAR Rostered
+Total Hours 74:25
+Printed by roster system

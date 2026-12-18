@@ -1,0 +1,86 @@
+KiwiRail
+Mini Roster - Te Rapa LE Rosters
+Date/Time stamp: 26 Nov 2026 14:02
+Day
+Sun 06 Dec
+Mon 07 Dec
+Tue 08 Dec
+Wed 09 Dec
+Thu 10 Dec
+Fri 11 Dec
+Sat 12 Dec
+Sun 13 Dec
+Mon 14 Dec
+Tue 15 Dec
+Wed 16 Dec
+Thu 17 Dec
+Fri 18 Dec
+Sat 19 Dec
+On
+06:00
+12:30
+10:30
+07:30
+07:30
+07:30
+11:00
+09:15
+09:00
+Off
+14:20
+21:00
+19:00
+15:50
+15:50
+15:50
+19:30
+17:00
+17:00
+Hrs
+8:20
+8:30
+8:30
+8:20
+8:20
+8:20
+8:30
+7:45
+8:00
+FAID
+TR
+TR
+TR
+TR
+TR
+TR
+TR
+TR
+TR
+Shift
+RDO
+RDO
+RDO
+RDO
+1201-1202
+1304-1305
+CAR-TH54-1355
+RDO
+321-SHT-CAR
+321-SHT-334
+321-SHT-334
+CAR-TH20-1321
+FCAR-200-CAR
+CAR-201-FCAR
+Status
+Rostered
+Rostered
+Rostered
+Rostered
+Rostered
+Rostered
+Rostered
+Rostered
+Rostered
+EXTRA
+09:15-17:05
+Total Hours 74:25

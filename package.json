@@ -1,0 +1,6 @@
+{
+  "name": "roster-to-calendar",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "TZ=Pacific/Auckland node --test test/*.test.js" }
+}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b5cad">
+<title>Roster to Calendar</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <h1>Roster to Calendar</h1>
+  <button id="settingsBtn" class="icon-btn" aria-label="Settings">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.6 7.6 0 0 0-1.7-1L15 3h-4l-.4 2.7a7.6 7.6 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.6 7.6 0 0 0 1.7 1L11 21h4l.4-2.7a7.6 7.6 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+  </button>
+</header>
+
+<main>
+  <!-- Start screen: shown when the page is opened without roster text. -->
+  <section id="startScreen" hidden>
+    <div class="card">
+      <h2>Scan a roster</h2>
+      <p>Tap the <b>Scan Roster</b> icon on your Home Screen and take a photo of the roster. Your shifts will appear here to check.</p>
+    </div>
+    <div class="card">
+      <h2>Other ways</h2>
+      <label class="btn secondary file-btn">
+        Take a photo here
+        <input id="photoInput" type="file" accept="image/*" capture="environment" hidden>
+      </label>
+      <p class="hint">Reads more slowly and can’t read handwriting. You’ll fill in any handwritten changes yourself.</p>
+      <button id="pasteBtn" class="btn secondary">Paste roster text</button>
+    </div>
+  </section>
+
+  <!-- Paste screen -->
+  <section id="pasteScreen" hidden>
+    <div class="card">
+      <h2>Paste roster text</h2>
+      <textarea id="pasteText" rows="12" placeholder="Paste the text of the roster here"></textarea>
+      <div class="row-btns">
+        <button id="pasteCancel" class="btn secondary">Cancel</button>
+        <button id="pasteGo" class="btn">Read shifts</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reading progress (built-in reader) -->
+  <section id="readingScreen" hidden>
+    <div class="card center">
+      <h2>Reading the roster…</h2>
+      <progress id="readProgress" max="1" value="0"></progress>
+      <p id="readStatus" class="hint">Starting</p>
+    </div>
+  </section>
+
+  <!-- Check screen -->
+  <section id="checkScreen" hidden>
+    <div class="intro">
+      <h2>Check your shifts</h2>
+      <p id="checkSummary" class="hint"></p>
+      <p class="hint">Compare each day with the paper roster. Untick anything crossed out, and fix any times that are wrong.</p>
+    </div>
+    <div id="extras"></div>
+    <ol id="rows" class="rows"></ol>
+    <div class="card">
+      <h3>Add a shift by hand</h3>
+      <div class="add-row">
+        <input id="addDate" type="date" aria-label="Date">
+        <button id="addBtn" class="btn secondary">Add</button>
+      </div>
+    </div>
+    <details class="card raw">
+      <summary>Show the text that was read</summary>
+      <pre id="rawText"></pre>
+      <button id="copyRaw" class="btn secondary">Copy text</button>
+    </details>
+    <button id="startOver" class="btn link">Start again</button>
+  </section>
+
+  <!-- Done screen -->
+  <section id="doneScreen" hidden>
+    <div class="card center">
+      <h2 id="doneTitle">Adding your shifts…</h2>
+      <p id="doneText"></p>
+      <button id="backToCheck" class="btn secondary">Back to the shifts</button>
+      <button id="doneShare" class="btn secondary" hidden>Share calendar file</button>
+    </div>
+  </section>
+</main>
+
+<footer id="actionBar" class="action-bar" hidden>
+  <button id="addToCalendar" class="btn big">Add to Calendar</button>
+</footer>
+
+<dialog id="settingsDialog">
+  <form method="dialog" id="settingsForm">
+    <h2>Settings</h2>
+    <label>Event title starts with
+      <input name="prefix" type="text" placeholder="Work" autocomplete="off">
+    </label>
+    <p class="hint">Example: “Work 1304-1305”.</p>
+    <label>Location (optional)
+      <input name="location" type="text" placeholder="e.g. Te Rapa" autocomplete="off">
+    </label>
+    <label>Reminder
+      <select name="reminder">
+        <option value="0">None</option>
+        <option value="15">15 minutes before</option>
+        <option value="30">30 minutes before</option>
+        <option value="60">1 hour before</option>
+        <option value="120">2 hours before</option>
+        <option value="1440">1 day before</option>
+      </select>
+    </label>
+    <p class="hint" id="reminderHint">With the Shortcut, the reminder is set inside the <b>Add Roster Shifts</b> Shortcut instead.</p>
+    <label>Add shifts using
+      <select name="method">
+        <option value="shortcut">The “Add Roster Shifts” Shortcut</option>
+        <option value="ics">A calendar file (.ics)</option>
+      </select>
+    </label>
+    <label>Shortcut name
+      <input name="shortcutName" type="text" autocomplete="off">
+    </label>
+    <div class="row-btns">
+      <button value="cancel" class="btn secondary" formnovalidate>Cancel</button>
+      <button value="save" class="btn">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
