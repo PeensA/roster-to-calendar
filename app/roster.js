@@ -515,6 +515,9 @@ function shortcutDate(d) {
 export function buildShortcutPayload(rows, settings = {}) {
   const picked = rows.filter((r) => r.include).sort((a, b) => a.date.localeCompare(b.date) || a.on - b.on);
   const keys = shiftKeys(picked);
+  // One tag per roster (its first day). The Shortcut removes events carrying this tag before adding,
+  // so re-scanning the same roster replaces its events instead of duplicating them.
+  const tag = `roster-${rows.map((r) => r.date).sort()[0].replace(/-/g, '')}@roster-to-calendar`;
   const shifts = picked.map((s, i) => {
     const { start, end } = shiftTimes(s);
     return {
@@ -522,11 +525,12 @@ export function buildShortcutPayload(rows, settings = {}) {
       start: shortcutDate(start),
       end: shortcutDate(end),
       location: settings.location || '',
-      notes: `Added by Roster to Calendar\n${shiftUid(s, keys[i])}`,
+      notes: `Added by Roster to Calendar\n${tag}\n${shiftUid(s, keys[i])}`,
     };
   });
   const { from, to } = rosterRange(rows);
   return {
+    tag,
     calendar: settings.appleCalendar || '',
     from: shortcutDate(from),
     to: shortcutDate(to),

@@ -133,8 +133,9 @@ test('Shortcut payload covers the whole roster and lists the ticked shifts', () 
   assert.equal(p.count, 9);
   assert.deepEqual(p.shifts[0], {
     title: 'Work 1304-1305', start: '11 Dec 2026 12:30', end: '11 Dec 2026 21:00',
-    location: 'Te Rapa', notes: 'Added by Roster to Calendar\nshift-20261211@roster-to-calendar',
+    location: 'Te Rapa', notes: 'Added by Roster to Calendar\nroster-20261206@roster-to-calendar\nshift-20261211@roster-to-calendar',
   });
+  assert.equal(p.tag, 'roster-20261206@roster-to-calendar');
   const url = 'shortcuts://run-shortcut?name=Add%20Roster%20Shifts&input=text&text=' + encodeURIComponent(JSON.stringify(p));
   assert.ok(url.length < 4000, `URL is ${url.length} characters`);
 });

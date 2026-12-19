@@ -1,5 +1,5 @@
 // Network first, so updates show up straight away; falls back to the cached copy when offline.
-const CACHE = 'r2c-v3';
+const CACHE = 'r2c-v4';
 const FILES = ['./', 'index.html', 'app.js', 'roster.js', 'google.js', 'config.js', 'style.css', 'icon.svg', 'apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
