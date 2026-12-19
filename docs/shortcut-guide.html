@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan Roster Shortcut guide</title>
+<meta name="claude:search" content="A picture-by-picture guide to building one iPhone Shortcut that photographs a printed work roster and later adds the shifts to a calendar. Each step shows a drawing of the Shortcuts editor with the actions to add and the parts to tap highlighted. Like an illustrated how-to or setup walkthrough.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#14161a,#eef0f4);--muted:light-dark(#5b6170,#9aa1ad);
+  --band:light-dark(#0b5cad,#0b3f78);--accent:light-dark(#0b5cad,#6fb1ff);--hl:light-dark(#ffb400,#ffc93c);
+  --screen:light-dark(#f2f2f7,#000);--row:light-dark(#fff,#1c1c1e);--rowink:light-dark(#1c1c1e,#f2f2f7);
+  --pill:light-dark(#dbe9ff,#1e3a66);--pillink:light-dark(#0b4fa0,#9cc8ff);--line:light-dark(#e3e5ea,#2a2e36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:clamp(22px,3.4vw,30px);margin-bottom:10px}
+p{margin:0 0 10px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+header.band{background:var(--band);color:#fff}
+header p{max-width:60ch;font-size:17px;opacity:.92;margin-top:14px}
+header .note{font-size:14px;opacity:.75}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.legend{display:grid;gap:10px;margin-top:18px}
+.legend div{display:flex;gap:10px;align-items:center;font-size:15px}
+.legend .pill,.legend .par,.legend .act{flex:none}.legend .par{background:#fff;color:#0a84ff;padding:0 6px;border-radius:6px}.legend .act{color:#1c1c1e;background:#fff}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.scroll a{flex:none;color:var(--accent);text-decoration:none;font-weight:600;font-size:15px;padding:6px 12px;border-radius:99px;border:1.5px solid var(--line)}
+.scroll a:focus-visible{outline:2px solid var(--accent)}
+html{scroll-padding-top:64px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;padding-block:clamp(28px,4vw,48px);border-bottom:1px solid var(--line)}
+.num{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--bg);font-weight:800;font-size:20px;margin-bottom:12px}
+ol.do{margin:12px 0 0;padding-left:22px}
+ol.do li{margin-bottom:8px}
+.tip{background:light-dark(#fff6dc,#2e2508);border-radius:12px;padding:10px 14px;font-size:15px;margin-top:12px}
+b.k{color:var(--accent)}
+code{font-family:ui-monospace,Menlo,monospace;font-size:14px;background:var(--screen);padding:2px 6px;border-radius:6px;overflow-wrap:anywhere}
+/* phone */
+.phone{max-width:380px;width:100%;margin:0 auto;background:#1b1d22;border-radius:44px;padding:12px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.screen{background:var(--screen);border-radius:34px;padding:14px 12px 18px;min-height:200px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 12px;color:var(--rowink)}
+.top b{font-size:17px}
+.top span{color:#0a84ff;font-size:16px}
+.act{display:flex;gap:10px;align-items:flex-start;background:var(--row);color:var(--rowink);border-radius:12px;padding:10px 11px;margin-bottom:7px;font-size:15px;line-height:1.5;position:relative}
+.act.dim{opacity:.38}
+.act.hl{box-shadow:0 0 0 3px var(--hl)}
+.ind1{margin-left:16px}.ind2{margin-left:32px}
+.ico{flex:none;width:26px;height:26px;border-radius:7px;display:grid;place-items:center}
+.ico svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-block;background:var(--pill);color:var(--pillink);border-radius:6px;padding:0 6px;font-weight:600;white-space:nowrap}
+.par{color:#0a84ff;font-weight:600}
+.cap{font-size:12px;font-weight:700;color:var(--muted);margin:10px 6px 6px}
+.callout{position:absolute;right:-6px;top:-10px;background:var(--hl);color:#14161a;font-size:12px;font-weight:800;border-radius:99px;padding:1px 8px}
+.sub{display:block;font-size:13px;color:var(--muted)}
+.bar{display:flex;gap:6px;flex-wrap:wrap;background:light-dark(#d1d3d9,#2c2c2e);border-radius:10px;padding:8px;margin-top:6px}
+.bar span{background:var(--row);color:var(--pillink);border-radius:7px;padding:4px 8px;font-size:13px;font-weight:600}
+.appset{background:var(--row);color:var(--rowink);border-radius:14px;padding:14px}
+.seg{display:flex;background:var(--screen);border-radius:9px;padding:3px;margin:8px 0 12px}
+.seg span{flex:1;text-align:center;padding:6px;border-radius:7px;font-size:14px}
+.seg span.on{background:var(--row);box-shadow:0 1px 3px rgba(0,0,0,.2);font-weight:600}
+.field{border:2px solid var(--hl);border-radius:9px;padding:8px 10px;margin-top:6px}
+footer.band{background:var(--band);color:#fff}
+footer a{color:#fff}
+@media(max-width:760px){.hero,.step{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Build the Scan Roster Shortcut</h1>
+      <p>One Shortcut does two jobs. Tapped on the Home Screen, it photographs the roster and opens the app. Sent shifts by the app, it adds them to your calendar.</p>
+      <p class="note">These are drawings of the Shortcuts editor, not screenshots: names on your iPhone may differ slightly.</p>
+      <div class="legend">
+        <div><span class="pill">Photo</span> a blue pill is a variable: tap the field, then pick it from the bar above the keyboard</div>
+        <div><span class="par">Text</span> blue text is a setting you tap to change</div>
+        <div><span class="act hl" style="margin:0;padding:2px 10px">yellow outline</span> what to add or change in that step</div>
+      </div>
+    </div>
+    <div id="overview"></div>
+  </div>
+</header>
+<nav class="scroll" id="nav" aria-label="Steps"></nav>
+<main class="band" style="padding-top:0"><div class="wrap" id="steps"></div></main>
+<footer class="band"><div class="wrap">
+  <h2>Done</h2>
+  <p>Tap the icon, photograph the roster, check the shifts and tap <b>Add to Calendar</b>. The first time, iOS asks to allow the camera, to open Shortcuts and to use Calendars: allow each one.</p>
+  <p>Scan an updated roster and its events are replaced, not duplicated.</p>
+</div></footer>
+
+<script>
+{
+const G = {
+  camera:'<path d="M4 8h3l2-2h6l2 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  text:'<path d="M5 6h14M5 11h14M5 16h9"/>',
+  link:'<path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',
+  cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>',
+  branch:'<path d="M12 3v6M12 9l-6 6v6M12 9l6 6v6"/>',
+  loop:'<path d="M17 7H8a4 4 0 0 0 0 8h1M7 17h9a4 4 0 0 0 0-8h-1"/><path d="M15 4l3 3-3 3M9 14l-3 3 3 3"/>',
+  dict:'<path d="M9 4c-3 0-3 2-3 4s-2 4-2 4 2 2 2 4 0 4 3 4M15 4c3 0 3 2 3 4s2 4 2 4-2 2-2 4 0 4-3 4"/>',
+  bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+  date:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',
+};
+const C = {camera:'#636366',text:'#e8a400',link:'#0a84ff',cal:'#ff3b30',branch:'#8e8e93',loop:'#8e8e93',dict:'#ff9500',bell:'#ff3b30',date:'#5856d6'};
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// part syntax: [v:Name] variable pill, [p:Text] tappable setting, plain text otherwise
+const fmt = (s) => esc(s).replace(/\[v:([^\]]+)\]/g,'<span class="pill">$1</span>').replace(/\[p:([^\]]+)\]/g,'<span class="par">$1</span>');
+const parts = (s) => s.split('\n').map((l, i) => i ? `<span class="sub">${fmt(l)}</span>` : fmt(l)).join('');
+const A = (icon, txt, o = {}) => ({icon, txt, ...o});
+
+// The finished shortcut, in order.
+const ALL = [
+  A('branch','Receive [p:Text] input from [p:Share Sheet]\nIf there’s no input: [p:Continue]',{id:'recv'}),
+  A('branch','If [v:Shortcut Input] [p:has any value]',{id:'if'}),
+  A('dict','Get dictionary from [v:Shortcut Input]',{ind:1,id:'gd'}),
+  A('dict','Get [p:Value] for [p:from] in [v:Dictionary]',{ind:1,id:'from1'}),
+  A('date','Get dates from [v:Dictionary Value] → rename [v:From]',{ind:1,id:'from2'}),
+  A('dict','Get [p:Value] for [p:to] in [v:Dictionary]',{ind:1,id:'to1'}),
+  A('date','Get dates from [v:Dictionary Value] → rename [v:To]',{ind:1,id:'to2'}),
+  A('dict','Get [p:Value] for [p:calendar] in [v:Dictionary] → rename [v:Calendar Name]',{ind:1,id:'cal'}),
+  A('cal','Find [p:All Calendar Events] where\n[p:Start Date] is between [v:From] and [v:To]\n[p:Notes] contains [p:@roster-to-calendar]',{ind:1,id:'find'}),
+  A('cal','Remove [v:Calendar Events]',{ind:1,id:'rm'}),
+  A('dict','Get [p:Value] for [p:shifts] in [v:Dictionary]',{ind:1,id:'shifts'}),
+  A('loop','Repeat with each item in [v:Dictionary Value]',{ind:1,id:'rep'}),
+  A('dict','Get [p:Value] for [p:title] in [v:Repeat Item] → [v:Title]',{ind:2,id:'r1'}),
+  A('dict','Get [p:Value] for [p:start] in [v:Repeat Item] → Get dates → [v:Start]',{ind:2,id:'r2'}),
+  A('dict','Get [p:Value] for [p:end] in [v:Repeat Item] → Get dates → [v:End]',{ind:2,id:'r3'}),
+  A('dict','Get [p:Value] for [p:location] in [v:Repeat Item] → [v:Location]',{ind:2,id:'r4'}),
+  A('dict','Get [p:Value] for [p:notes] in [v:Repeat Item] → [v:Notes]',{ind:2,id:'r5'}),
+  A('cal','Add [v:Title] to [v:Calendar Name] from [v:Start] to [v:End]\nLocation [v:Location] · Notes [v:Notes] · Alert [p:1 hour before]',{ind:2,id:'add'}),
+  A('loop','End Repeat',{ind:1,id:'erep'}),
+  A('bell','Show notification [p:Shifts added to your calendar]',{ind:1,id:'note'}),
+  A('branch','Otherwise',{id:'else'}),
+  A('camera','Take [p:photo] with [p:Back] camera',{ind:1,id:'photo'}),
+  A('text','Extract text from [v:Photo]',{ind:1,id:'ocr'}),
+  A('link','[p:Encode] [v:Text from Image]',{ind:1,id:'enc'}),
+  A('text','https://peensa.github.io/roster-to-calendar/#ocr=[v:URL Encoded Text]',{ind:1,id:'url'}),
+  A('link','Open [v:Text]',{ind:1,id:'open'}),
+  A('branch','End If',{id:'endif'}),
+];
+const byId = Object.fromEntries(ALL.map((a) => [a.id, a]));
+
+const actHtml = (a, mode, callout) => `<div class="act ${a.ind ? 'ind' + a.ind : ''} ${mode || ''}">
+  <span class="ico" style="background:${C[a.icon]}"><svg viewBox="0 0 24 24">${G[a.icon]}</svg></span>
+  <span>${parts(a.txt)}</span>${callout ? `<span class="callout">${esc(callout)}</span>` : ''}</div>`;
+
+// show: ids to draw; hl: ids to outline; rest drawn dim
+const phone = (title, show, hl = [], extra = '', calls = {}) => `<div class="phone"><div class="screen">
+  <div class="top"><span>‹ Shortcuts</span><b>${esc(title)}</b><span>Done</span></div>
+  ${show.map((x) => typeof x === 'string' && byId[x] ? actHtml(byId[x], hl.includes(x) ? 'hl' : 'dim', calls[x]) : x).join('')}
+  ${extra}</div></div>`;
+const gap = '<div class="cap">…</div>';
+
+document.getElementById('overview').innerHTML = phone('Scan Roster', ALL.map((a) => a.id).filter((id) => !['from1','to1','r2','r3','r4','r5'].includes(id)), []).replace(/act ([^"]*)dim/g, 'act $1');
+
+const STEPS = [
+  {id:'new', h:'Create it and name it', do:[
+    'Open the <b>Shortcuts</b> app and tap <b class="k">+</b> at the top right.',
+    'Tap the name at the top and call it <b>Scan Roster</b>, exactly. The app looks for this name.',
+  ], pic: `<div class="phone"><div class="screen"><div class="top"><span>Cancel</span><b style="outline:3px solid var(--hl);border-radius:6px;padding:0 6px">Scan Roster</b><span>Done</span></div>
+    <div class="act" style="justify-content:center;color:var(--muted)">Search for apps and actions</div></div></div>`},
+
+  {id:'if', h:'Add the If, and let it receive text', do:[
+    'Tap <b>Search for apps and actions</b>, type <code>If</code> and tap it. You get <b>If</b>, <b>Otherwise</b> and <b>End If</b>.',
+    'A <b>Receive … input</b> line appears at the top. Tap it: choose <b>Text</b> only, and set <b>If there’s no input</b> to <b>Continue</b>.',
+    'Tap the If’s condition and make it read <b>If Shortcut Input has any value</b>.',
+  ], tip:'From here on, new actions drop in at the bottom. Drag each one by its name into place between If, Otherwise and End If.',
+  pic: () => phone('Scan Roster', ['recv','if',gap,'else',gap,'endif'], ['recv','if','else','endif'])},
+
+  {id:'photo', h:'The photo half, under Otherwise', do:[
+    'Add <b>Take Photo</b> and drag it under <b>Otherwise</b>. Leave <b>Show Camera Preview</b> on.',
+    'Add <b>Extract Text from Image</b>. It should say <i>from Photo</i>.',
+    'Add <b>URL Encode</b>. It should say <i>Encode Text from Image</i>.',
+    'Add <b>Text</b> and type <code>https://peensa.github.io/roster-to-calendar/#ocr=</code>. Then, with no space after the =, tap <b>URL Encoded Text</b> in the bar above the keyboard.',
+    'Add <b>Open URLs</b>. It should say <i>Open Text</i>.',
+  ], pic: () => phone('Scan Roster', ['if',gap,'else','photo','ocr','enc','url','open','endif'], ['photo','ocr','enc','url','open'], `<div class="cap">Inserting a variable: tap the field, then tap it in this bar</div><div class="bar"><span>URL Encoded Text</span><span>Text from Image</span><span>Photo</span></div>`, {url:'no space after ='})},
+
+  {id:'read', h:'Read what the app sends', do:[
+    'Everything from here goes between <b>If</b> and <b>Otherwise</b>.',
+    'Add <b>Get Dictionary from Input</b>, from <b>Shortcut Input</b>.',
+    'Add <b>Get Dictionary Value</b>: tap <b>Key</b> and type <code>from</code>. Add <b>Get Dates from Input</b> under it. Long-press its result, tap <b>Rename</b>, call it <code>From</code>.',
+    'Same again with key <code>to</code>, renamed <code>To</code>.',
+    'Add <b>Get Dictionary Value</b> with key <code>calendar</code>, renamed <code>Calendar Name</code>.',
+  ], tip:'In each Get Dictionary Value, tap the last word and choose the Dictionary from Get Dictionary from Input, not a later value.',
+  pic: () => phone('Scan Roster', ['if','gd','from1','from2','to1','to2','cal',gap,'else'], ['gd','from1','from2','to1','to2','cal'], '', {from2:'rename'})},
+
+  {id:'remove', h:'Remove the events it added last time', do:[
+    'Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> twice and set:',
+    '<b>Start Date</b> · <b>is between</b> · <b>From</b> and <b>To</b>',
+    '<b>Notes</b> · <b>contains</b> · type <code>@roster-to-calendar</code>',
+    'Add <b>Remove Events</b>. It should say <i>Remove Calendar Events</i>.',
+  ], tip:'This is what stops duplicates when a roster changes: only events this Shortcut made, in that roster’s dates, are removed.',
+  pic: () => phone('Scan Roster', ['if',gap,'cal','find','rm',gap,'else'], ['find','rm'])},
+
+  {id:'repeat', h:'Go through each shift', do:[
+    'Add <b>Get Dictionary Value</b> with key <code>shifts</code>, from the first Dictionary.',
+    'Add <b>Repeat with Each</b>. It repeats over that value.',
+    'Inside the repeat, add five <b>Get Dictionary Value</b> actions from <b>Repeat Item</b>, with keys <code>title</code>, <code>start</code>, <code>end</code>, <code>location</code>, <code>notes</code>.',
+    'Put a <b>Get Dates from Input</b> after <code>start</code> and after <code>end</code>.',
+    'Rename the results <code>Title</code>, <code>Start</code>, <code>End</code>, <code>Location</code>, <code>Notes</code>.',
+  ], pic: () => phone('Scan Roster', ['rm','shifts','rep','r1','r2','r3','r4','r5',gap,'erep'], ['shifts','rep','r1','r2','r3','r4','r5','erep'])},
+
+  {id:'add', h:'Add each shift to the calendar', do:[
+    'Still inside the repeat, add <b>Add New Event</b>.',
+    'Title: <b>Title</b>. Start Date: <b>Start</b>. End Date: <b>End</b>.',
+    'Calendar: tap it, choose <b>Select Variable</b>, then <b>Calendar Name</b>.',
+    'Tap <b>Show More</b>. Location: <b>Location</b>. Notes: <b>Notes</b>. Alert: the reminder you want.',
+    'After <b>End Repeat</b>, add <b>Show Notification</b>: <code>Shifts added to your calendar</code>.',
+  ], tip:'If Calendar won’t take a variable, just pick your calendar there. It will then always use that one.',
+  pic: () => phone('Scan Roster', ['rep',gap,'r5','add','erep','note','else'], ['add','note'], '', {add:'Calendar = variable'})},
+
+  {id:'home', h:'Put it on the Home Screen', do:[
+    'Tap the name at the top, then <b>Add to Home Screen</b>, then <b>Add</b>.',
+    'Tap <b>Done</b> to close the editor.',
+  ], pic: `<div class="phone"><div class="screen"><div class="top"><span></span><b>Scan Roster</b><span></span></div>
+    ${['Rename','Choose Icon','Share','Add to Home Screen','Move','Duplicate'].map((t) => `<div class="act ${t === 'Add to Home Screen' ? 'hl' : ''}">${t}</div>`).join('')}</div></div>`},
+
+  {id:'app', h:'Tell the app your calendar', do:[
+    'Tap the new icon and photograph the roster. The app opens with your shifts.',
+    'Tap the cog at the top right, choose <b>iPhone Calendar</b>, and type the calendar’s name exactly as the Calendar app shows it, e.g. <code>Work</code>.',
+    'Tap <b>Save</b>. The line under the Add button now names your calendar.',
+  ], pic: `<div class="phone"><div class="screen"><div class="top"><span></span><b>Settings</b><span></span></div>
+    <div class="appset"><b>Add shifts to</b><div class="seg"><span class="on">iPhone Calendar</span><span>Google Calendar</span></div>
+    <b>Calendar name</b><div class="field">Work</div><p style="font-size:13px;color:var(--muted);margin-top:6px">Type it exactly as it appears in the Calendar app.</p></div></div></div>`},
+];
+
+document.getElementById('nav').innerHTML = STEPS.map((s, i) => `<a href="#${s.id}">${i + 1}. ${esc(s.h.split(',')[0])}</a>`).join('');
+document.getElementById('steps').innerHTML = STEPS.map((s, i) => `<section class="step" id="${s.id}">
+  <div><div class="num">${i + 1}</div><h2>${s.h}</h2><ol class="do">${s.do.map((d) => `<li>${d}</li>`).join('')}</ol>${s.tip ? `<p class="tip">${s.tip}</p>` : ''}</div>
+  <div>${typeof s.pic === 'function' ? s.pic() : s.pic}</div></section>`).join('');
+}
+</script>
+</body>
+</html>
