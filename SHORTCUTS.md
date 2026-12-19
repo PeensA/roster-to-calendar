@@ -19,11 +19,14 @@ In the **Shortcuts** app tap **+** and name it **Scan Roster** (the name must ma
 ### 1. Let it receive text
 
 1. Add the action **If**. Shortcuts shows a **Receive … input** line at the top. Tap it:
-   - input type: **Text** only
+   - input type: **Text** only; tap **Nowhere** and turn on **Share Sheet**
    - **If there's no input:** **Continue**
 2. Set the If to **If** *Shortcut Input* **has any value**.
 
 ### 2. The "add events" half (between If and Otherwise)
+
+**About the names below (From, To, Title …):** you don't need to rename anything. When a field needs one of these,
+tap the field → **Select Variable** → tap the result of the exact action above that you want.
 
 All of these go *inside* the If, before **Otherwise**.
 

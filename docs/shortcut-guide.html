@@ -120,10 +120,10 @@ const ALL = [
   A('branch','If [v:Shortcut Input] [p:has any value]',{id:'if'}),
   A('dict','Get dictionary from [v:Shortcut Input]',{ind:1,id:'gd'}),
   A('dict','Get [p:Value] for [p:from] in [v:Dictionary]',{ind:1,id:'from1'}),
-  A('date','Get dates from [v:Dictionary Value] → rename [v:From]',{ind:1,id:'from2'}),
+  A('date','Get dates from [v:Dictionary Value] → [v:From]',{ind:1,id:'from2'}),
   A('dict','Get [p:Value] for [p:to] in [v:Dictionary]',{ind:1,id:'to1'}),
-  A('date','Get dates from [v:Dictionary Value] → rename [v:To]',{ind:1,id:'to2'}),
-  A('dict','Get [p:Value] for [p:calendar] in [v:Dictionary] → rename [v:Calendar Name]',{ind:1,id:'cal'}),
+  A('date','Get dates from [v:Dictionary Value] → [v:To]',{ind:1,id:'to2'}),
+  A('dict','Get [p:Value] for [p:calendar] in [v:Dictionary] → [v:Calendar Name]',{ind:1,id:'cal'}),
   A('cal','Find [p:All Calendar Events] where\n[p:Start Date] is between [v:From] and [v:To]\n[p:Notes] contains [p:@roster-to-calendar]',{ind:1,id:'find'}),
   A('cal','Remove [v:Calendar Events]',{ind:1,id:'rm'}),
   A('dict','Get [p:Value] for [p:shifts] in [v:Dictionary]',{ind:1,id:'shifts'}),
@@ -168,7 +168,7 @@ const STEPS = [
 
   {id:'if', h:'Add the If, and let it receive text', do:[
     'Tap <b>Search for apps and actions</b>, type <code>If</code> and tap it. You get <b>If</b>, <b>Otherwise</b> and <b>End If</b>.',
-    'A <b>Receive … input</b> line appears at the top. Tap it: choose <b>Text</b> only, and set <b>If there’s no input</b> to <b>Continue</b>.',
+    'A <b>Receive … from …</b> line appears at the top. Set it to <b>Text</b>, tap <b>Nowhere</b> and turn on <b>Share Sheet</b>, and set <b>If there’s no input</b> to <b>Continue</b>.',
     'Tap the If’s condition and make it read <b>If Shortcut Input has any value</b>.',
   ], tip:'From here on, new actions drop in at the bottom. Drag each one by its name into place between If, Otherwise and End If.',
   pic: () => phone('Scan Roster', ['recv','if',gap,'else',gap,'endif'], ['recv','if','else','endif'])},
@@ -184,11 +184,11 @@ const STEPS = [
   {id:'read', h:'Read what the app sends', do:[
     'Everything from here goes between <b>If</b> and <b>Otherwise</b>.',
     'Add <b>Get Dictionary from Input</b>, from <b>Shortcut Input</b>.',
-    'Add <b>Get Dictionary Value</b>: tap <b>Key</b> and type <code>from</code>. Add <b>Get Dates from Input</b> under it. Long-press its result, tap <b>Rename</b>, call it <code>From</code>.',
-    'Same again with key <code>to</code>, renamed <code>To</code>.',
-    'Add <b>Get Dictionary Value</b> with key <code>calendar</code>, renamed <code>Calendar Name</code>.',
-  ], tip:'In each Get Dictionary Value, tap the last word and choose the Dictionary from Get Dictionary from Input, not a later value.',
-  pic: () => phone('Scan Roster', ['if','gd','from1','from2','to1','to2','cal',gap,'else'], ['gd','from1','from2','to1','to2','cal'], '', {from2:'rename'})},
+    'Add <b>Get Dictionary Value</b>: tap <b>Key</b> and type <code>from</code>. Add <b>Get Dates from Input</b> under it. In these drawings its result is called <b>From</b>.',
+    'Same again with key <code>to</code>. Its dates are <b>To</b>.',
+    'Add <b>Get Dictionary Value</b> with key <code>calendar</code>. Its result is <b>Calendar Name</b>.',
+  ], tip:'No need to rename anything. When a later field needs From, To or another value, tap the field, choose <b>Select Variable</b>, then tap the result of the exact action above that you want.',
+  pic: () => phone('Scan Roster', ['if','gd','from1','from2','to1','to2','cal',gap,'else'], ['gd','from1','from2','to1','to2','cal'], '', {from2:'this is From'})},
 
   {id:'remove', h:'Remove the events it added last time', do:[
     'Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> twice and set:',
@@ -203,14 +203,14 @@ const STEPS = [
     'Add <b>Repeat with Each</b>. It repeats over that value.',
     'Inside the repeat, add five <b>Get Dictionary Value</b> actions from <b>Repeat Item</b>, with keys <code>title</code>, <code>start</code>, <code>end</code>, <code>location</code>, <code>notes</code>.',
     'Put a <b>Get Dates from Input</b> after <code>start</code> and after <code>end</code>.',
-    'Rename the results <code>Title</code>, <code>Start</code>, <code>End</code>, <code>Location</code>, <code>Notes</code>.',
+    'In the drawings their results are called <b>Title</b>, <b>Start</b>, <b>End</b>, <b>Location</b> and <b>Notes</b>. You pick them with <b>Select Variable</b> in the next step.',
   ], pic: () => phone('Scan Roster', ['rm','shifts','rep','r1','r2','r3','r4','r5',gap,'erep'], ['shifts','rep','r1','r2','r3','r4','r5','erep'])},
 
   {id:'add', h:'Add each shift to the calendar', do:[
     'Still inside the repeat, add <b>Add New Event</b>.',
-    'Title: <b>Title</b>. Start Date: <b>Start</b>. End Date: <b>End</b>.',
-    'Calendar: tap it, choose <b>Select Variable</b>, then <b>Calendar Name</b>.',
-    'Tap <b>Show More</b>. Location: <b>Location</b>. Notes: <b>Notes</b>. Alert: the reminder you want.',
+    'For each field, tap it, choose <b>Select Variable</b>, and tap the matching result above: Title ← the <code>title</code> value, Start Date ← the dates after <code>start</code>, End Date ← the dates after <code>end</code>.',
+    'Calendar: tap it, choose <b>Select Variable</b>, then tap the <code>calendar</code> value near the top.',
+    'Tap <b>Show More</b>. Location ← the <code>location</code> value, Notes ← the <code>notes</code> value. Alert: the reminder you want.',
     'After <b>End Repeat</b>, add <b>Show Notification</b>: <code>Shifts added to your calendar</code>.',
   ], tip:'If Calendar won’t take a variable, just pick your calendar there. It will then always use that one.',
   pic: () => phone('Scan Roster', ['rep',gap,'r5','add','erep','note','else'], ['add','note'], '', {add:'Calendar = variable'})},
